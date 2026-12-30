@@ -19,6 +19,7 @@ interface CartState {
 
 const Ctx = createContext<CartState | null>(null);
 const KEY = "voltique-cart";
+const MAX_QTY = 9;
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<Line[]>([]);
@@ -51,7 +52,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const i = ls.findIndex((l) => l.slug === slug);
       if (i === -1) return [...ls, { slug, qty }];
       const next = [...ls];
-      next[i] = { slug, qty: next[i].qty + qty };
+      next[i] = { slug, qty: Math.min(MAX_QTY, next[i].qty + qty) };
       return next;
     });
     setOpen(true);
@@ -59,7 +60,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const remove = useCallback((slug: string) => setLines((ls) => ls.filter((l) => l.slug !== slug)), []);
   const setQty = useCallback((slug: string, qty: number) => {
-    setLines((ls) => (qty <= 0 ? ls.filter((l) => l.slug !== slug) : ls.map((l) => (l.slug === slug ? { ...l, qty } : l))));
+    setLines((ls) => (qty <= 0 ? ls.filter((l) => l.slug !== slug) : ls.map((l) => (l.slug === slug ? { ...l, qty: Math.min(MAX_QTY, qty) } : l))));
   }, []);
   const toggleWish = useCallback((slug: string) => {
     setWishlist((w) => (w.includes(slug) ? w.filter((s) => s !== slug) : [...w, slug]));

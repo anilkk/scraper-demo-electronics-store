@@ -19,7 +19,11 @@ export function priceParts(cents: number): { amount: string; currency: string } 
   return { amount, currency: "€" };
 }
 
+/** Discount as a fraction of the original price. Views decide how to round it. */
 export function discountPct(price: number, compareAt: number | null): number | null {
   if (!compareAt || compareAt <= price) return null;
-  return Math.round((1 - price / compareAt) * 100);
+  return 1 - price / compareAt;
 }
+
+/** Orders above this amount ship free. */
+export const FREE_SHIPPING_THRESHOLD = 150;

@@ -54,7 +54,7 @@ export function ProductPage({ product: p, related }: { product: Product; related
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="product-price text-4xl font-bold">{formatPrice(p.price, "v1")}</span>
               {p.compareAt && <span className="product-compare-price text-xl text-slate-400 line-through">{formatPrice(p.compareAt, "v1")}</span>}
-              {pct && <span className="product-discount rounded-md bg-red-50 px-2 py-1 text-sm font-semibold text-red-600">Save {pct}%</span>}
+              {pct && <span className="product-discount rounded-md bg-red-50 px-2 py-1 text-sm font-semibold text-red-600">Save {Math.round(pct * 100)}%</span>}
             </div>
             <p className="mt-1 text-xs text-slate-500">Incl. 19% VAT. Free shipping.</p>
 

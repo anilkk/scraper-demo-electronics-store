@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useCart } from "./CartProvider";
 import { lookup } from "@/lib/catalog.client";
 import { unsplash } from "@/lib/images";
-import { formatPrice } from "@/lib/money";
+import { formatPrice, FREE_SHIPPING_THRESHOLD } from "@/lib/money";
 
 interface Theme {
   panel: string;
@@ -20,6 +20,7 @@ interface Theme {
 
 export function CartDrawer({ theme }: { theme: Theme }) {
   const { lines, open, setOpen, setQty, remove, subtotal, count } = useCart();
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
   useEffect(() => {
     if (!open) return;
@@ -85,6 +86,11 @@ export function CartDrawer({ theme }: { theme: Theme }) {
             <span>Subtotal</span>
             <span className="font-semibold tabular-nums">{formatPrice(subtotal, theme.vocab)}</span>
           </div>
+          {lines.length > 0 && (
+            <p className={`mb-1 text-xs ${theme.muted}`}>
+              {remaining > 0 ? `Add ${formatPrice(remaining, theme.vocab)} more for free shipping.` : "Your order ships free."}
+            </p>
+          )}
           <p className={`mb-4 text-xs ${theme.muted}`}>Shipping and taxes calculated at checkout.</p>
           <button type="button" className={theme.button} disabled={lines.length === 0}>{theme.checkout}</button>
         </footer>
